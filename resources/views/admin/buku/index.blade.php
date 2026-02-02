@@ -5,7 +5,7 @@
         {{-- Header Section --}}
         <div class="d-flex justify-content-between align-items-center mb-4">
             <div>
-                <h3 class="fw-bold text-primary mb-0" style="letter-spacing: -1px;">📚 Data Koleksi Buku</h3>
+                <h3 class="fw-bold text-primary mb-0" style="letter-spacing: -1px;"> Data Koleksih Buku</h3>
                 <p class="text-muted small">Total terdapat {{ $buku->count() }} judul buku dalam perpustakaan.</p>
             </div>
             <a href="{{ route('buku.create') }}" class="btn btn-primary rounded-pill px-4 shadow-sm fw-bold">

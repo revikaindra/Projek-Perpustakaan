@@ -4,7 +4,7 @@
     <div class="container py-4 animate-fade-in">
         <div class="d-flex justify-content-between align-items-center mb-4">
             <div>
-                <h3 class="fw-bold text-primary mb-1" style="letter-spacing: -1px;">📅 Manajemen Event</h3>
+                <h3 class="fw-bold text-primary mb-1" style="letter-spacing: -1px;"> Manajemen Event</h3>
                 <p class="text-muted small">Kelola jadwal kegiatan dan publikasi acara perpustakaan.</p>
             </div>
             <a href="{{ route('event.create') }}" class="btn btn-primary rounded-pill px-4 shadow-sm fw-bold">

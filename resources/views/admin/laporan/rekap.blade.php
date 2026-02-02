@@ -6,7 +6,6 @@
         {{-- Header --}}
         <div class="d-flex justify-content-between align-items-center mb-4 mt-3">
             <div class="d-flex align-items-center">
-                {{-- Tombol Kembali Custom Putih --}}
                 <a href="{{ route('laporan.index') }}" class="btn-back-white me-3" title="Kembali">
                     <i class="fas fa-arrow-left"></i>
                 </a>
@@ -15,9 +14,6 @@
                     <p class="text-muted small mb-0">Analisis statistik bulanan dan performa sirkulasi buku.</p>
                 </div>
             </div>
-            <button onclick="window.print()" class="btn btn-outline-primary btn-sm rounded-pill px-3 shadow-sm">
-                <i class="fas fa-print me-1"></i> Cetak Laporan
-            </button>
         </div>
 
         {{-- Filter Periode --}}
@@ -90,7 +86,9 @@
                         </div>
                         <div>
                             <p class="text-muted small fw-bold mb-0">TOTAL DENDA</p>
-                            <h2 class="fw-black mb-0 text-danger">Rp {{ number_format($totalDenda, 0, ',', '.') }}</h2>
+                            {{-- Perbaikan: Menggunakan ceil() untuk membulatkan angka desimal ganjil --}}
+                            <h2 class="fw-black mb-0 text-danger">Rp {{ number_format(ceil($totalDenda), 0, ',', '.') }}
+                            </h2>
                         </div>
                     </div>
                 </div>
@@ -175,6 +173,7 @@
     </div>
 
     <style>
+        /* (Style tetap sama seperti kode kamu sebelumnya) */
         .btn-back-white {
             width: 40px;
             height: 40px;
@@ -196,7 +195,6 @@
             transform: translateX(-3px);
         }
 
-        /* Statistik */
         .stats-icon {
             width: 60px;
             height: 60px;
@@ -244,21 +242,36 @@
 
         @media print {
 
+            .sidebar,
+            .header,
+            footer,
             .btn,
             .btn-back-white,
-            .card-header,
             form,
-            .input-group-text {
+            .input-group,
+            nav {
                 display: none !important;
             }
 
-            .card {
-                box-shadow: none !important;
-                border: 1px solid #ddd !important;
+            body.authenticated main.content,
+            main.content,
+            body {
+                margin-left: 0 !important;
+                padding: 0 !important;
+                background-color: white !important;
             }
 
-            body {
-                background: white !important;
+            .container-fluid {
+                width: 100% !important;
+                max-width: none !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+
+            .card {
+                border: 1px solid #eee !important;
+                box-shadow: none !important;
+                break-inside: avoid;
             }
         }
     </style>
@@ -301,6 +314,11 @@
                         beginAtZero: true,
                         grid: {
                             display: false
+                        },
+                        // Perbaikan: Memaksa label angka bulat di samping grafik
+                        ticks: {
+                            precision: 0,
+                            stepSize: 1
                         }
                     },
                     x: {
