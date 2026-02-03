@@ -4,7 +4,6 @@
     <div class="p-4" style="min-height: 100vh;">
         <div class="container-fluid animate-fade-in">
 
-            {{-- Header --}}
             <div class="d-flex justify-content-between align-items-end mb-4">
                 <div>
                     <h3 class="fw-bold text-primary mb-1">
@@ -17,7 +16,6 @@
                 </div>
             </div>
 
-            {{-- Table Card --}}
             <div class="card border-0 shadow-sm luxury-card overflow-hidden">
                 <div class="table-responsive">
                     <table class="table table-hover align-middle mb-0">
@@ -34,7 +32,6 @@
                         <tbody>
                             @forelse($peminjaman as $p)
                                 @php
-                                    // 1. Logika Murni Tanggal (Mengabaikan Jam agar 11 ke 12 = 1 Hari)
                                     $tenggat = \Carbon\Carbon::parse($p->tanggal_kembali)->startOfDay();
                                     $hariIni = now()->startOfDay();
 
@@ -43,7 +40,6 @@
                                         $terlambat = $tenggat->diffInDays($hariIni);
                                     }
 
-                                    // 2. Hitung Denda (Hari x 2000 x Jumlah Buku)
                                     $jumlahBuku = $p->detail->sum('jumlah');
                                     $denda = $terlambat * 2000 * $jumlahBuku;
                                 @endphp
@@ -116,11 +112,9 @@
         </div>
     </div>
 
-    {{-- Tambahkan SweetAlert2 Library --}}
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <script>
-        // Fungsi Pop-up Konfirmasi
         function konfirmasiKembali(id, nama, denda) {
             let textDenda = denda != "0" ? "Total denda yang harus dibayar: Rp " + denda :
                 "Buku dikembalikan tepat waktu (Tanpa Denda).";
@@ -141,7 +135,6 @@
             })
         }
 
-        // Notifikasi Berhasil
         @if (session('success'))
             Swal.fire({
                 icon: 'success',

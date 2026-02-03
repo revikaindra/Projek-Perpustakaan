@@ -4,7 +4,6 @@
     <div class="p-4" style="min-height: 100vh;">
         <div class="container-fluid animate-fade-in">
 
-            {{-- Header Section --}}
             <div class="d-flex justify-content-between align-items-end mb-4">
                 <div>
                     <h3 class="fw-bold text-primary mb-1" style="letter-spacing: -1px;">
@@ -17,7 +16,6 @@
                 </a>
             </div>
 
-            {{-- Table Card --}}
             <div class="card border-0 shadow-sm luxury-card overflow-hidden">
                 <div class="table-responsive">
                     <table class="table table-hover align-middle mb-0">
@@ -33,7 +31,6 @@
                         <tbody>
                             @forelse($peminjaman as $p)
                                 @php
-                                    // Logika hitung keterlambatan sederhana
                                     $isLate =
                                         $p->status == 'dipinjam' && now() > \Carbon\Carbon::parse($p->tanggal_kembali);
                                 @endphp
@@ -102,7 +99,6 @@
     </div>
 
     <style>
-        /* Card & Table Styling */
         .luxury-card {
             background: rgba(255, 255, 255, 0.9);
             backdrop-filter: blur(10px);
@@ -114,7 +110,6 @@
             background-color: rgba(220, 53, 69, 0.03) !important;
         }
 
-        /* Avatar & Badge */
         .avatar-circle {
             width: 38px;
             height: 38px;
@@ -138,7 +133,6 @@
             font-weight: 500;
         }
 
-        /* Status Pills */
         .status-pill {
             padding: 6px 12px;
             border-radius: 50px;

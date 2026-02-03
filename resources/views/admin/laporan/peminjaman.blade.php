@@ -99,12 +99,12 @@
                                 </td>
                                 <td>
                                     <div class="small mb-1">
-                                        <span class="text-muted" style="width: 25px; display:inline-block">In:</span>
+                                        <span class="text-muted" style="width: 55px; display:inline-block">Pinjam:</span>
                                         <span
                                             class="fw-semibold">{{ \Carbon\Carbon::parse($p->tanggal_pinjam)->format('d M Y') }}</span>
                                     </div>
                                     <div class="small">
-                                        <span class="text-muted" style="width: 25px; display:inline-block">Out:</span>
+                                        <span class="text-muted" style="width: 55px; display:inline-block">Kembali:</span>
                                         <span
                                             class="fw-semibold text-danger">{{ \Carbon\Carbon::parse($p->tanggal_kembali)->format('d M Y') }}</span>
                                     </div>
@@ -185,11 +185,19 @@
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1) !important;
         }
 
-        @media print {
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
 
-            .btn-white,
-            .btn-outline-primary {
-                display: none !important;
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
             }
         }
 
@@ -213,12 +221,6 @@
             body {
                 background: white !important;
                 padding: 0 !important;
-            }
-
-            .container-fluid {
-                width: 100% !important;
-                padding: 0 !important;
-                margin: 0 !important;
             }
 
             table {
