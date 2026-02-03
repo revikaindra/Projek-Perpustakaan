@@ -3,7 +3,7 @@
 @section('content')
     <div class="mb-5">
         <h3 class="fw-bold text-primary mb-1">
-            🎪 Event & Pengumuman
+             Event & Pengumuman
         </h3>
         <p class="text-muted">Ikuti berbagai kegiatan seru di Litera Library</p>
     </div>

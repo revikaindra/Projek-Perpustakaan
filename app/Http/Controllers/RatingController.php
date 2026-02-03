@@ -53,7 +53,6 @@ class RatingController extends Controller
         try {
             $rating = \App\Models\Rating::findOrFail($id);
 
-            // Pastikan yang menghapus adalah pemilik ulasan tersebut (keamanan)
             if ($rating->anggota_id !== auth()->user()->anggota->id_anggota) {
                 return back()->with('error', 'Anda tidak memiliki akses untuk menghapus ulasan ini.');
             }

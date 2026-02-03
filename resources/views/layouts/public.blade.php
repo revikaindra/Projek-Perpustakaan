@@ -21,7 +21,6 @@
         body {
             display: flex;
             flex-direction: column;
-            /* Susunan vertikal */
             background: linear-gradient(135deg, #f0f9fb 0%, #e6f7f9 50%, #d1f1f5 100%);
             background-attachment: fixed;
             font-family: 'Plus Jakarta Sans', sans-serif;

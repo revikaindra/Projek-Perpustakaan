@@ -23,7 +23,6 @@
         </form>
     </div>
 
-    {{-- Section Rekomendasi Pekan Ini --}}
     <div class="mb-5 animate-fade-in">
         <div class="d-flex align-items-center mb-4">
             <h5 class="fw-bold mb-0 text-dark">
@@ -85,7 +84,6 @@
         </span>
     </div>
 
-    {{-- Alert Tips Pencarian --}}
     <div class="alert alert-info border-0 shadow-sm rounded-4 d-flex align-items-center mb-4 animate-fade-in"
         style="background: rgba(13, 110, 253, 0.08);">
         <i class="fa-solid fa-circle-info text-primary fs-4 me-3"></i>
@@ -96,7 +94,6 @@
         </div>
     </div>
 
-    {{-- Grid Katalog Buku --}}
     <div class="row g-4">
         @forelse ($buku as $item)
             <div class="col-6 col-md-4 col-lg-2 animate-fade-in">
@@ -167,7 +164,6 @@
             box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1) !important;
         }
 
-        /* Kontrol Baris Judul */
         .text-truncate-2 {
             display: -webkit-box;
             -webkit-line-clamp: 2;
@@ -178,7 +174,6 @@
             height: 2.8em;
         }
 
-        /* Desain Kartu */
         .book-card {
             border-radius: 20px;
             transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
@@ -190,7 +185,6 @@
             box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08) !important;
         }
 
-        /* Efek Gambar Hover */
         .book-img {
             height: 220px;
             width: 100%;
@@ -203,7 +197,6 @@
             filter: brightness(0.9);
         }
 
-        /* Animasi */
         @keyframes slideDown {
             from {
                 opacity: 0;
@@ -236,7 +229,6 @@
             animation: fadeIn 0.5s ease-out;
         }
 
-        /* Styling Pagination */
         .pagination .page-link {
             border-radius: 10px;
             margin: 0 3px;

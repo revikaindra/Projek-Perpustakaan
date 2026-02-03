@@ -30,7 +30,7 @@
                             <th class="py-3 text-primary small fw-bold border-0">DETAIL ACARA</th>
                             <th class="py-3 text-primary small fw-bold border-0 text-center">WAKTU & LOKASI</th>
                             <th class="py-3 text-primary small fw-bold border-0 text-center">STATUS</th>
-                            <th class="pe-4 py-3 text-primary small fw-bold border-0 text-end">AKSI</th>
+                            <th class="pe-4 py-3 text-primary small fw-bold border-0 text-center">AKSI</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -77,19 +77,18 @@
                                         {{ $e->status }}
                                     </span>
                                 </td>
-                                <td class="pe-4 text-end">
-                                    <div class="d-flex justify-content-end gap-2">
-                                        <a href="{{ route('event.edit', $e->id) }}" class="btn-action-glass edit"
-                                            title="Edit Event">
-                                            <i class="fas fa-pen"></i>
+                                <td class="pe-4 text-center">
+                                    <div class="d-flex justify-content-center gap-2">
+                                        <a href="{{ route('event.edit', $e->id) }}" class="btn btn-sm btn-pill-edit">
+                                            Edit
                                         </a>
                                         <form action="{{ route('event.destroy', $e->id) }}" method="POST"
                                             class="d-inline">
                                             @csrf
                                             @method('DELETE')
-                                            <button class="btn-action-glass delete"
-                                                onclick="return confirm('Hapus event ini?')" title="Hapus Event">
-                                                <i class="fas fa-trash"></i>
+                                            <button type="submit" class="btn btn-sm btn-pill-delete"
+                                                onclick="return confirm('Hapus event ini?')">
+                                                Hapus
                                             </button>
                                         </form>
                                     </div>
@@ -142,49 +141,51 @@
             background: #eee;
         }
 
+        .btn-pill-edit {
+            background-color: #fff9e6 !important;
+            color: #856404 !important;
+            border: 1px solid #ffeeba !important;
+            border-radius: 50px !important;
+            padding: 5px 20px !important;
+            font-weight: 700 !important;
+            font-size: 0.75rem !important;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-pill-edit:hover {
+            background-color: #ffc107 !important;
+            color: #fff !important;
+            transform: translateY(-1px);
+        }
+
+        .btn-pill-delete {
+            background-color: #fff0f1 !important;
+            color: #dc3545 !important;
+            border: 1px solid #ffdbde !important;
+            border-radius: 50px !important;
+            padding: 5px 20px !important;
+            font-weight: 700 !important;
+            font-size: 0.75rem !important;
+            transition: all 0.2s ease;
+        }
+
+        .btn-pill-delete:hover {
+            background-color: #dc3545 !important;
+            color: #fff !important;
+            transform: translateY(-1px);
+        }
+
         .bg-success-soft {
-            background: rgba(25, 135, 84, 0.15);
+            background: rgba(25, 135, 84, 0.1);
         }
 
         .bg-danger-soft {
-            background: rgba(220, 53, 69, 0.15);
+            background: rgba(220, 53, 69, 0.1);
         }
 
         .bg-secondary-soft {
-            background: rgba(108, 117, 125, 0.15);
-        }
-
-        /* Action Buttons */
-        .btn-action-glass {
-            width: 35px;
-            height: 35px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 10px;
-            border: none;
-            transition: 0.3s;
-            text-decoration: none;
-        }
-
-        .btn-action-glass.edit {
-            background: rgba(255, 193, 7, 0.15);
-            color: #856404;
-        }
-
-        .btn-action-glass.edit:hover {
-            background: #ffc107;
-            color: white;
-        }
-
-        .btn-action-glass.delete {
-            background: rgba(220, 53, 69, 0.15);
-            color: #dc3545;
-        }
-
-        .btn-action-glass.delete:hover {
-            background: #dc3545;
-            color: white;
+            background: rgba(108, 117, 125, 0.1);
         }
 
         .glass-alert {
@@ -193,7 +194,7 @@
         }
 
         .animate-fade-in {
-            animation: fadeIn 0.8s ease-out;
+            animation: fadeIn 0.6s ease-out;
         }
 
         @keyframes fadeIn {

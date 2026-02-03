@@ -2,7 +2,6 @@
 
 @section('content')
     <div class="container py-4">
-        {{-- Header Section --}}
         <div class="d-flex justify-content-between align-items-center mb-4">
             <div>
                 <h3 class="fw-bold text-primary mb-0" style="letter-spacing: -0.5px;">Data Anggota</h3>
@@ -14,7 +13,6 @@
             </a>
         </div>
 
-        {{-- Table Card --}}
         <div class="card border-0 shadow-sm"
             style="background: rgba(255, 255, 255, 0.5); backdrop-filter: blur(15px); border-radius: 20px; overflow: hidden;">
             <div class="table-responsive">
@@ -39,7 +37,6 @@
                                 <td class="text-muted small">{{ $item->email }}</td>
                                 <td class="text-muted small">{{ $item->no_hp }}</td>
                                 <td class="text-center">
-                                    {{-- Gunakan kolom 'status' (sesuai form edit sebelumnya) --}}
                                     @php $status = strtolower($item->status ?? $item->status_aktif); @endphp
                                     <span class="badge rounded-pill px-3 py-2"
                                         style="background: {{ $status == 'aktif' ? 'rgba(25, 135, 84, 0.1)' : 'rgba(220, 53, 69, 0.1)' }}; 
@@ -53,7 +50,6 @@
                                             class="btn btn-sm btn-edit-glass">
                                             Edit
                                         </a>
-                                        {{-- Gunakan class btn-delete-sweet untuk trigger JS --}}
                                         <form action="{{ route('anggota.destroy', $item->id_anggota) }}" method="POST"
                                             class="d-inline form-hapus">
                                             @csrf
@@ -76,10 +72,8 @@
         </div>
     </div>
 
-    {{-- Script SweetAlert2 --}}
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script>
-        // 1. Notifikasi Sukses/Gagal
         @if (session('success'))
             Swal.fire({
                 icon: 'success',
@@ -92,7 +86,6 @@
             });
         @endif
 
-        // 2. Konfirmasi Hapus Luxury Style
         document.querySelectorAll('.btn-delete-sweet').forEach(button => {
             button.addEventListener('click', function(e) {
                 const form = this.closest('form');
@@ -119,7 +112,6 @@
     </script>
 
     <style>
-        /* Tetap gunakan style Anda yang lama */
         .btn-edit-glass {
             background: rgba(255, 193, 7, 0.1);
             color: #856404;

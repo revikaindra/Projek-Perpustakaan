@@ -13,7 +13,6 @@
                 @csrf
 
                 <div class="row g-4">
-                    {{-- Kolom Kiri: Detail Event --}}
                     <div class="col-lg-7">
                         <div class="row g-3">
                             <div class="col-12">

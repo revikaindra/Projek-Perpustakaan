@@ -4,7 +4,6 @@
     <div class="p-4" style="min-height: 100vh;">
         <div class="container-fluid animate-fade-in">
 
-            {{-- Header Page --}}
             <div class="mb-4">
                 <h3 class="fw-bold text-primary mb-1">
                     <i class="fa-solid fa-hand-holding-hand me-2"></i>Transaksi Peminjaman
@@ -18,10 +17,8 @@
                         @csrf
                         <div class="row g-4 justify-content-center">
 
-                            {{-- Sisi Kiri: Form Input --}}
                             <div class="col-lg-7">
                                 <div class="row g-4">
-                                    {{-- Pilih Anggota --}}
                                     <div class="col-12">
                                         <label class="form-label fw-bold text-uppercase small text-secondary">Pilih
                                             Anggota</label>
@@ -33,7 +30,6 @@
                                         </select>
                                     </div>
 
-                                    {{-- Pilih Koleksi Buku --}}
                                     <div class="col-12">
                                         <label class="form-label fw-bold text-uppercase small text-secondary">Cari & Pilih
                                             Buku</label>
@@ -47,7 +43,6 @@
                                         </div>
                                     </div>
 
-                                    {{-- Tanggal Pinjam --}}
                                     <div class="col-md-6">
                                         <label class="form-label fw-bold text-uppercase small text-secondary">Tanggal
                                             Pinjam</label>
@@ -55,7 +50,6 @@
                                             class="form-control custom-field" value="{{ date('Y-m-d') }}" required readonly>
                                     </div>
 
-                                    {{-- Batas Kembali --}}
                                     <div class="col-md-6">
                                         <label class="form-label fw-bold text-uppercase small text-secondary">Batas Kembali
                                             (Otomatis)</label>
@@ -77,7 +71,6 @@
                                 </div>
                             </div>
 
-                            {{-- Sisi Kanan: Summary Box --}}
                             <div class="col-lg-4 offset-lg-1">
                                 <div class="rule-box p-4 rounded-4 h-100 shadow-sm">
                                     <div class="text-center mb-4">
@@ -141,7 +134,6 @@
                     }
                 });
 
-                // 3. FUNGSI HITUNG OTOMATIS TANGGAL KEMBALI
                 function hitungTanggalKembali() {
                     let selectedBooks = $('#buku_id').val(); 
                     let jumlahBuku = selectedBooks ? selectedBooks.length : 0;

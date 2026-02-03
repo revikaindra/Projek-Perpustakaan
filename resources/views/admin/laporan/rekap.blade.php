@@ -3,7 +3,6 @@
 @section('content')
     <div class="container-fluid px-4 animate-fade-in">
 
-        {{-- Header --}}
         <div class="d-flex justify-content-between align-items-center mb-4 mt-3">
             <div class="d-flex align-items-center">
                 <a href="{{ route('laporan.index') }}" class="btn-back-white me-3" title="Kembali">
@@ -16,7 +15,6 @@
             </div>
         </div>
 
-        {{-- Filter Periode --}}
         <div class="card border-0 shadow-sm mb-4 rounded-4">
             <div class="card-body p-3">
                 <form class="row g-2">
@@ -50,7 +48,6 @@
             </div>
         </div>
 
-        {{-- Statistik Cards --}}
         <div class="row g-4 mb-4">
             <div class="col-md-4">
                 <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
@@ -86,7 +83,6 @@
                         </div>
                         <div>
                             <p class="text-muted small fw-bold mb-0">TOTAL DENDA</p>
-                            {{-- Perbaikan: Menggunakan ceil() untuk membulatkan angka desimal ganjil --}}
                             <h2 class="fw-black mb-0 text-danger">Rp {{ number_format(ceil($totalDenda), 0, ',', '.') }}
                             </h2>
                         </div>
@@ -109,7 +105,6 @@
                 </div>
             </div>
 
-            {{-- Tabel Ranking --}}
             <div class="col-md-6">
                 <div class="card border-0 shadow-sm rounded-4 h-100">
                     <div class="card-header bg-white border-0 pt-4 px-4">
@@ -173,7 +168,6 @@
     </div>
 
     <style>
-        /* (Style tetap sama seperti kode kamu sebelumnya) */
         .btn-back-white {
             width: 40px;
             height: 40px;
@@ -315,7 +309,6 @@
                         grid: {
                             display: false
                         },
-                        // Perbaikan: Memaksa label angka bulat di samping grafik
                         ticks: {
                             precision: 0,
                             stepSize: 1

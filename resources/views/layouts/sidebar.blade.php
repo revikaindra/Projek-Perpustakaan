@@ -17,7 +17,7 @@
         </a>
 
         @if (auth()->user()->role == 'admin')
-            {{-- ================= MENU ADMIN ================= --}}
+            {{-- admin --}}
             <div class="menu-label mt-3">Master Data</div>
             <a href="{{ route('buku.index') }}" class="{{ request()->is('admin/buku*') ? 'active' : '' }}">
                 <i class="fa-solid fa-book-open"></i> <span>Data Buku</span>
@@ -47,7 +47,7 @@
                 <i class="fa-solid fa-file-lines"></i> <span>Laporan</span>
             </a>
         @else
-            {{-- ================= MENU ANGGOTA ================= --}}
+            {{-- anggota --}}
             <div class="menu-label mt-3">Koleksi Saya</div>
             <a href="{{ route('anggota.buku') }}" class="{{ request()->is('anggota/buku-saya*') ? 'active' : '' }}">
                 <i class="fa-solid fa-book-bookmark"></i> <span>Buku Saya</span>

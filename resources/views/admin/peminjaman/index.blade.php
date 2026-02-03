@@ -8,7 +8,7 @@
             <div class="d-flex justify-content-between align-items-end mb-4">
                 <div>
                     <h3 class="fw-bold text-primary mb-1" style="letter-spacing: -1px;">
-                        <i class="fa-solid fa-right-left me-2"></i>Sirkulasi Peminjaman
+                        Sirkulasi Peminjaman
                     </h3>
                     <p class="text-muted small mb-0">Pantau buku yang sedang beredar dan kelola tenggat waktu kembali.</p>
                 </div>

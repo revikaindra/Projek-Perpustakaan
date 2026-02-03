@@ -4,7 +4,7 @@
     <div class="container py-4 animate-fade-in">
         {{-- Header Section --}}
         <div class="mb-5">
-            <h2 class="fw-bold text-primary mb-1" style="letter-spacing: -1px;">Selamat Datang Admin Litera! 👋</h2>
+            <h2 class="fw-bold text-primary mb-1" style="letter-spacing: -1px;">Selamat Datang Admin Litera! </h2>
             <p class="text-muted">Pantau statistik dan aktivitas perpustakaan Anda dalam satu dasbor.</p>
         </div>
 

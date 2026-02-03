@@ -9,7 +9,6 @@
 
         <div class="row g-4">
             @forelse($peminjamanAktif as $item)
-                {{-- Ambil detail buku --}}
                 @php $detail = $item->detail->first(); @endphp
 
                 <div class="col-md-6">

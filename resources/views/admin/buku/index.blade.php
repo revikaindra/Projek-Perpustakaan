@@ -2,10 +2,9 @@
 
 @section('content')
     <div class="container py-4 animate-fade-in">
-        {{-- Header Section --}}
         <div class="d-flex justify-content-between align-items-center mb-4">
             <div>
-                <h3 class="fw-bold text-primary mb-0" style="letter-spacing: -1px;"> Data Koleksih Buku</h3>
+                <h3 class="fw-bold text-primary mb-0" style="letter-spacing: -1px;">Data Koleksi Buku</h3>
                 <p class="text-muted small">Total terdapat {{ $buku->count() }} judul buku dalam perpustakaan.</p>
             </div>
             <a href="{{ route('buku.create') }}" class="btn btn-primary rounded-pill px-4 shadow-sm fw-bold">
@@ -13,7 +12,6 @@
             </a>
         </div>
 
-        {{-- Alert Success --}}
         @if (session('success'))
             <div class="alert glass-alert border-0 shadow-sm rounded-4 mb-4 animate-fade-in">
                 <div class="d-flex align-items-center text-success">
@@ -23,7 +21,6 @@
             </div>
         @endif
 
-        {{-- Table Card --}}
         <div class="card border-0 shadow-sm glass-card overflow-hidden">
             <div class="table-responsive">
                 <table class="table table-hover align-middle mb-0">
@@ -33,7 +30,7 @@
                             <th class="py-3 text-primary small fw-bold border-0">DETAIL BUKU</th>
                             <th class="py-3 text-primary small fw-bold border-0 text-center">KATEGORI</th>
                             <th class="py-3 text-primary small fw-bold border-0 text-center">STOK</th>
-                            <th class="pe-4 py-3 text-primary small fw-bold border-0 text-end">AKSI</th>
+                            <th class="pe-4 py-3 text-primary small fw-bold border-0 text-center">AKSI</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -72,18 +69,18 @@
                                         {{ $b->stok }} <small class="text-muted fw-normal">Eks</small>
                                     </div>
                                 </td>
-                                <td class="pe-4 text-end">
-                                    <div class="d-flex justify-content-end gap-2">
-                                        <a href="{{ route('buku.edit', $b->id_buku) }}" class="btn btn-sm btn-edit-glass">
-                                            <i class="fas fa-edit me-1"></i> Edit
+                                <td class="pe-4 text-center">
+                                    <div class="d-flex justify-content-center gap-2">
+                                        <a href="{{ route('buku.edit', $b->id_buku) }}" class="btn btn-sm btn-pill-edit">
+                                            Edit
                                         </a>
                                         <form action="{{ route('buku.destroy', $b->id_buku) }}" method="POST"
                                             class="d-inline">
                                             @csrf
                                             @method('DELETE')
-                                            <button class="btn btn-sm btn-delete-glass"
+                                            <button type="submit" class="btn btn-sm btn-pill-delete"
                                                 onclick="return confirm('Hapus buku ini?')">
-                                                <i class="fas fa-trash me-1"></i> Hapus
+                                                Hapus
                                             </button>
                                         </form>
                                     </div>
@@ -92,8 +89,6 @@
                         @empty
                             <tr>
                                 <td colspan="5" class="text-center py-5">
-                                    <img src="https://illustrations.popsy.co/blue/reading-book.svg" style="width: 150px;"
-                                        class="mb-3 opacity-50">
                                     <p class="text-muted">Belum ada koleksi buku yang terdaftar.</p>
                                 </td>
                             </tr>
@@ -105,7 +100,6 @@
     </div>
 
     <style>
-        /* Glass Effect */
         .glass-card {
             background: rgba(255, 255, 255, 0.6);
             backdrop-filter: blur(15px);
@@ -119,80 +113,69 @@
             letter-spacing: 0.5px;
         }
 
-        /* Cover Styling */
+        .btn-pill-edit {
+            background-color: #fff9e6 !important;
+            color: #856404 !important;
+            border: 1px solid #ffeeba !important;
+            border-radius: 50px !important;
+            padding: 4px 18px !important;
+            font-weight: 700 !important;
+            font-size: 0.75rem !important;
+            transition: all 0.2s;
+        }
+
+        .btn-pill-edit:hover {
+            background-color: #ffc107 !important;
+            color: #fff !important;
+        }
+
+        .btn-pill-delete {
+            background-color: #fff0f1 !important;
+            color: #dc3545 !important;
+            border: 1px solid #ffdbde !important;
+            border-radius: 50px !important;
+            padding: 4px 18px !important;
+            font-weight: 700 !important;
+            font-size: 0.75rem !important;
+            transition: all 0.2s;
+        }
+
+        .btn-pill-delete:hover {
+            background-color: #dc3545 !important;
+            color: #fff !important;
+        }
+
         .cover-wrapper {
-            width: 50px;
-            height: 70px;
+            width: 45px;
+            height: 60px;
             overflow: hidden;
-            border-radius: 8px;
-            background: #eee;
+            border-radius: 6px;
         }
 
         .cover-wrapper img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.3s ease;
         }
 
-        .image-zoom:hover {
-            transform: scale(1.1);
-        }
-
-        .no-cover {
-            width: 50px;
-            height: 70px;
-            background: #f8f9fa;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: 1px dashed #dee2e6;
-        }
-
-        /* Soft Badge */
         .bg-primary-soft {
             background: rgba(13, 110, 253, 0.1);
         }
 
-        /* Glass Buttons */
-        .btn-edit-glass {
-            background: rgba(255, 193, 7, 0.1);
-            color: #856404;
-            border: 1px solid rgba(255, 193, 7, 0.2);
-            border-radius: 12px;
-            font-weight: 600;
-            font-size: 0.75rem;
-            padding: 6px 14px;
+        .animate-fade-in {
+            animation: fadeIn 0.4s ease-out;
         }
 
-        .btn-edit-glass:hover {
-            background: #ffc107;
-            color: #fff;
-        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
 
-        .btn-delete-glass {
-            background: rgba(220, 53, 69, 0.1);
-            color: #dc3545;
-            border: 1px solid rgba(220, 53, 69, 0.2);
-            border-radius: 12px;
-            font-weight: 600;
-            font-size: 0.75rem;
-            padding: 6px 14px;
-        }
-
-        .btn-delete-glass:hover {
-            background: #dc3545;
-            color: #fff;
-        }
-
-        .glass-alert {
-            background: rgba(255, 255, 255, 0.7);
-            backdrop-filter: blur(10px);
-        }
-
-        /* Hover Row */
-        .table-hover tbody tr:hover {
-            background: rgba(13, 110, 253, 0.02);
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
     </style>
 @endsection

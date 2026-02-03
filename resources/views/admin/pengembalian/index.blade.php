@@ -8,7 +8,7 @@
             <div class="d-flex justify-content-between align-items-end mb-4">
                 <div>
                     <h3 class="fw-bold text-primary mb-1">
-                        <i class="fa-solid fa-rotate-left me-2"></i>Pengembalian Buku
+                        Pengembalian Buku
                     </h3>
                     <p class="text-muted small mb-0">Kelola buku yang harus segera kembali ke rak.</p>
                 </div>

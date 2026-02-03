@@ -1,7 +1,6 @@
 @extends(auth()->check() && auth()->user()->role == 'anggota' ? 'layouts.app' : 'layouts.public')
 
 @section('content')
-    {{-- Tombol Kembali --}}
     <div class="mb-4">
         @auth
             @if (auth()->user()->role == 'anggota')
@@ -21,7 +20,6 @@
     </div>
 
     <div class="row g-5">
-        {{-- KOLOM KIRI: COVER --}}
         <div class="col-lg-4">
             <div class="sticky-top" style="top: 100px; z-index: 10;">
                 <div class="glass-card p-3 animate-slide-up">
@@ -44,7 +42,6 @@
             </div>
         </div>
 
-        {{-- KOLOM KANAN: INFO & RATING --}}
         <div class="col-lg-8">
             <div class="glass-card p-4 p-md-5 animate-slide-up" style="animation-delay: 0.2s;">
                 <div class="mb-2">
@@ -58,7 +55,6 @@
 
                 <hr class="my-4 opacity-25">
 
-                {{-- Row Info Tambahan --}}
                 <div class="row g-4 mb-5">
                     <div class="col-6 col-md-4">
                         <div class="info-item">
@@ -68,7 +64,6 @@
                     </div>
                 </div>
 
-                {{-- Sinopsis --}}
                 <div class="synopsis-section mb-5">
                     <h5 class="fw-bold mb-3 border-start border-primary border-4 ps-3">Sinopsis Buku</h5>
                     <div class="text-secondary leading-relaxed fs-5">
@@ -76,7 +71,6 @@
                     </div>
                 </div>
 
-                {{-- Rating Section --}}
                 <div class="rating-section mt-5 pt-4 border-top">
                     <div class="d-flex justify-content-between align-items-center mb-4">
                         <h5 class="fw-bold mb-0 border-start border-warning border-4 ps-3">Ulasan Pembaca</h5>
@@ -130,7 +124,6 @@
                     </div>
                 </div>
 
-                {{-- Tips Section --}}
                 <div class="mt-5 p-4 rounded-4 bg-light border-0 d-flex align-items-center">
                     <div class="me-3 fs-3 text-warning">
                         <i class="fa-solid fa-lightbulb"></i>

@@ -79,7 +79,6 @@
                                             @endphp
 
                                             @if (!$dataRating)
-                                                {{-- TOMBOL & MODAL INPUT BARU --}}
                                                 <button class="btn btn-sm btn-warning rounded-pill px-3 fw-bold shadow-sm"
                                                     data-bs-toggle="modal"
                                                     data-bs-target="#modalRating{{ $item->id_peminjaman }}">
@@ -125,7 +124,6 @@
                                                     </div>
                                                 </div>
                                             @else
-                                                {{-- TOMBOL & MODAL EDIT --}}
                                                 <div class="d-flex flex-column align-items-center gap-1">
                                                     <span class="badge bg-light text-muted rounded-pill border px-3">
                                                         <i class="fas fa-check-circle text-success me-1"></i> Sudah Diulas
@@ -175,7 +173,6 @@
 
                                                                 <hr class="my-4">
 
-                                                                {{-- Form Hapus dengan SweetAlert --}}
                                                                 <form id="form-hapus-{{ $dataRating->id }}"
                                                                     action="{{ route('rating.destroy', $dataRating->id) }}"
                                                                     method="POST">
@@ -213,7 +210,6 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            // Notifikasi Sukses
             @if (session('success'))
                 Swal.fire({
                     icon: 'success',
@@ -225,7 +221,6 @@
                 });
             @endif
 
-            // Loading saat submit ulasan
             const forms = document.querySelectorAll('.formRating');
             forms.forEach(form => {
                 form.addEventListener('submit', function() {
@@ -239,7 +234,6 @@
             });
         });
 
-        // Fungsi Konfirmasi Hapus SweetAlert
         function confirmDelete(id) {
             Swal.fire({
                 title: 'Hapus ulasan?',

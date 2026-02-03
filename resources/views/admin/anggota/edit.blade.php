@@ -4,7 +4,6 @@
     <div class="p-4" style="min-height: 100vh; background: #f8fafc;">
         <div class="container-fluid">
 
-            {{-- Breadcrumb / Header --}}
             <div class="mb-4">
                 <h3 class="fw-bold text-primary mb-1">
                     <i class="fas fa-user-edit me-2"></i>Edit Anggota
@@ -14,7 +13,6 @@
 
             <div class="row">
                 <div class="col-lg-8">
-                    {{-- Card Form --}}
                     <div class="card border-0 shadow-sm" style="border-radius: 20px; overflow: hidden;">
                         <div class="card-body p-4">
                             <form id="editAnggotaForm" action="{{ route('anggota.update', $anggota->id_anggota) }}"
@@ -23,7 +21,6 @@
                                 @method('PUT')
 
                                 <div class="row">
-                                    {{-- Nama --}}
                                     <div class="col-md-6 mb-3">
                                         <label class="form-label fw-bold small text-secondary">NAMA LENGKAP</label>
                                         <input type="text" name="nama"
@@ -34,7 +31,6 @@
                                         @enderror
                                     </div>
 
-                                    {{-- No HP --}}
                                     <div class="col-md-6 mb-3">
                                         <label class="form-label fw-bold small text-secondary">NO. TELEPON</label>
                                         <input type="text" name="no_hp"
@@ -46,7 +42,6 @@
                                     </div>
                                 </div>
 
-                                {{-- Email: Dibuat Readonly agar Admin tidak bisa ubah --}}
                                 <div class="mb-3">
                                     <label class="form-label fw-bold small text-secondary">EMAIL (TIDAK DAPAT DIUBAH
                                         ADMIN)</label>
@@ -56,7 +51,6 @@
                                         profil.</small>
                                 </div>
 
-                                {{-- Password: Disembunyikan dari Admin --}}
                                 <div class="mb-3">
                                     <label class="form-label fw-bold small text-secondary">PASSWORD</label>
                                     <input type="text" class="form-control rounded-3 bg-light" placeholder="********"
@@ -65,7 +59,6 @@
                                         tidak ditampilkan untuk Admin.</small>
                                 </div>
 
-                                {{-- Alamat --}}
                                 <div class="mb-3">
                                     <label class="form-label fw-bold small text-secondary">ALAMAT LENGKAP</label>
                                     <textarea name="alamat" class="form-control rounded-3 @error('alamat') is-invalid @enderror" rows="3" required>{{ old('alamat', $anggota->alamat) }}</textarea>
@@ -74,7 +67,6 @@
                                     @enderror
                                 </div>
 
-                                {{-- Status: Nama kolom disesuaikan dengan status_aktif --}}
                                 <div class="mb-4">
                                     <label class="form-label fw-bold small text-secondary">STATUS AKUN</label>
                                     <select name="status" class="form-select rounded-3">
@@ -87,7 +79,6 @@
                                     </select>
                                 </div>
 
-                                {{-- Buttons --}}
                                 <div class="d-flex gap-2 pt-3 border-top">
                                     <button type="button" onclick="confirmSave()"
                                         class="btn btn-primary px-4 rounded-pill shadow-sm fw-bold">
@@ -103,7 +94,6 @@
                     </div>
                 </div>
 
-                {{-- Info Card (Kanan) --}}
                 <div class="col-lg-4">
                     <div class="card border-0 shadow-sm bg-primary text-white" style="border-radius: 20px;">
                         <div class="card-body p-4">
@@ -124,7 +114,6 @@
         </div>
     </div>
 
-    {{-- Script SweetAlert2 --}}
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script>
         function confirmSave() {

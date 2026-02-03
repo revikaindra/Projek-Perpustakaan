@@ -4,7 +4,6 @@
 <div class="container py-5">
     <div class="row justify-content-center">
         <div class="col-md-8">
-            {{-- Card dengan gaya Glassmorphism --}}
             <div class="card border-0 shadow-sm" style="background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(15px); border-radius: 20px;">
                 <div class="card-header bg-transparent border-0 pt-4 px-4">
                     <h4 class="fw-bold text-primary mb-0">Tambah Anggota Baru</h4>
@@ -72,10 +71,8 @@
     </div>
 </div>
 
-{{-- SweetAlert2 Script --}}
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
-    // 1. Alert Sukses dari Session
     @if(session('success'))
         Swal.fire({
             icon: 'success',
@@ -87,7 +84,6 @@
         });
     @endif
 
-    // 2. Alert Error Validasi
     @if($errors->any())
         Swal.fire({
             icon: 'error',

@@ -171,7 +171,6 @@
             z-index: 10;
         }
 
-        /* Status Visual */
         .status-summary {
             background: rgba(13, 110, 253, 0.03);
             border: 1px solid rgba(13, 110, 253, 0.1);

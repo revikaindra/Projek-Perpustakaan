@@ -2,7 +2,6 @@
 
 @section('content')
     <div class="container-fluid px-4 animate-fade-in">
-        {{-- Header Laporan --}}
         <div class="d-flex justify-content-between align-items-center mb-4 mt-3">
             <div class="d-flex align-items-center">
                 <a href="{{ route('laporan.index') }}"
@@ -22,7 +21,6 @@
             </div>
         </div>
 
-        {{-- FILTER BOX --}}
         <div class="card border-0 shadow-sm mb-4 rounded-4 overflow-hidden">
             <div class="card-body">
                 <form method="GET" action="{{ route('laporan.pengembalian') }}" class="row g-3 align-items-end">
@@ -53,7 +51,6 @@
             </div>
         </div>
 
-        {{-- DATA TABEL --}}
         <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
             <div class="table-responsive">
                 <table class="table table-hover align-middle mb-0">
@@ -127,7 +124,6 @@
     </div>
 
     <style>
-        /* CSS yang sama dengan sebelumnya */
         .badge-buku {
             background: #ffffff;
             color: #198754;

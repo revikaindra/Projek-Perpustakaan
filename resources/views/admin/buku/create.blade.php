@@ -2,19 +2,16 @@
 
 @section('content')
     <div class="container py-4 animate-fade-in">
-        {{-- Header --}}
         <div class="mb-4 text-center text-lg-start">
             <h3 class="fw-bold text-primary mb-1" style="letter-spacing: -1px;">➕ Tambah Koleksi Buku</h3>
             <p class="text-muted small">Lengkapi formulir di bawah untuk menambah buku baru ke perpustakaan.</p>
         </div>
 
-        {{-- Glass Card Form --}}
         <div class="card border-0 shadow-sm glass-card p-4 p-md-5">
             <form action="{{ route('buku.store') }}" method="POST" enctype="multipart/form-data">
                 @csrf
 
                 <div class="row g-4">
-                    {{-- Kolom Kiri: Informasi Teknis --}}
                     <div class="col-lg-7">
                         <div class="row g-3">
                             <div class="col-12">
@@ -61,7 +58,6 @@
                         </div>
                     </div>
 
-                    {{-- Kolom Kanan: Media & Sinopsis --}}
                     <div class="col-lg-5">
                         <div class="mb-4 text-center text-lg-start">
                             <label class="form-label fw-bold text-dark small d-block text-uppercase">Preview Cover</label>
@@ -85,7 +81,6 @@
                         </div>
                     </div>
 
-                    {{-- Tombol untuk Mobile View --}}
                     <div class="col-12 d-lg-none mt-4 text-center">
                         <button type="submit" class="btn btn-primary rounded-pill w-100 mb-2 py-3 fw-bold">Simpan
                             Data</button>
@@ -98,7 +93,6 @@
     </div>
 
     <style>
-        /* Glass Effect Container */
         .glass-card {
             background: rgba(255, 255, 255, 0.7);
             backdrop-filter: blur(20px);
@@ -107,7 +101,6 @@
             border-radius: 30px;
         }
 
-        /* Input Styling */
         .custom-input {
             border-radius: 12px;
             border: 1px solid rgba(0, 0, 0, 0.1);
@@ -122,7 +115,6 @@
             box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.1);
         }
 
-        /* Cover Preview Styling */
         .create-cover-preview {
             width: 140px;
             height: 190px;

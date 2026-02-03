@@ -3,10 +3,8 @@
 @section('content')
     <div class="container-fluid px-4 animate-fade-in">
 
-        {{-- Header Laporan --}}
         <div class="d-flex justify-content-between align-items-center mb-4 mt-3">
             <div class="d-flex align-items-center">
-                {{-- Tombol Kembali --}}
                 <a href="{{ route('laporan.index') }}"
                     class="btn btn-white shadow-sm rounded-circle me-3 d-flex align-items-center justify-content-center"
                     style="width: 40px; height: 40px;">
@@ -27,14 +25,12 @@
             </div>
         </div>
 
-        {{-- FILTER BOX --}}
         <div class="card border-0 shadow-sm mb-4 rounded-4 overflow-hidden">
             <div class="card-header border-0 bg-white pt-3">
                 <h6 class="fw-bold mb-0 text-secondary"><i class="fas fa-filter me-2"></i>Parameter Pencarian</h6>
             </div>
             <div class="card-body">
                 <form method="GET" class="row g-3 align-items-end">
-                    {{-- Pencarian Nama/ID --}}
                     <div class="col-md-3">
                         <label class="form-label small fw-bold text-secondary">Cari Anggota</label>
                         <div class="input-group">
@@ -80,7 +76,6 @@
             </div>
         </div>
 
-        {{-- DATA TABEL --}}
         <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
             <div class="table-responsive">
                 <table class="table table-hover align-middle mb-0">

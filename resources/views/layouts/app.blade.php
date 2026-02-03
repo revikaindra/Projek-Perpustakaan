@@ -171,7 +171,6 @@
         }
 
 
-        /* --- CARD DASHBOARD FIX MODERN --- */
         .dashboard-wrapper {
             padding-left: 0;
         }
@@ -190,7 +189,6 @@
             margin-top: -5px;
         }
 
-        /* Card Dashboard Style */
         .card-info {
             background: #ffffff;
             border-radius: 14px;
@@ -211,7 +209,6 @@
             font-size: 36px;
             margin-bottom: 10px;
             color: #004e6c;
-            /* lebih kontras */
         }
 
         .card-info h5 {
@@ -225,7 +222,6 @@
             color: #003a52;
         }
 
-        /* Tombol tambah */
         .btn-primary-custom {
             background: #2F80ED;
             color: #fff;
@@ -239,7 +235,6 @@
             background: #256BD6;
         }
 
-        /* Badge buku */
         .badge-buku {
             background: #EAF2FF;
             color: #2F80ED;
@@ -248,7 +243,6 @@
             font-size: 13px;
         }
 
-        /* Status dipinjam */
         .status-dipinjam {
             background: #D6E4FF;
             color: #2F80ED;
@@ -258,7 +252,6 @@
             font-size: 13px;
         }
 
-        /* LAPORAN */
         .laporan-card {
             text-decoration: none;
         }
@@ -275,7 +268,6 @@
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
         }
 
-        /* Icon */
         .laporan-icon {
             width: 64px;
             height: 64px;
@@ -287,7 +279,6 @@
             margin: auto;
         }
 
-        /* Soft colors */
         .bg-primary-soft {
             background: #e6f4ff;
             color: #0d6efd;
@@ -303,11 +294,6 @@
             color: #fd7e14;
         }
 
-
-
-
-        /* --- FOOTER FIX --- */
-        /* --- FOOTER FIX --- */
         footer {
             width: 100%;
             background: #ffffff !important;
@@ -317,7 +303,6 @@
             text-align: center;
             margin-top: auto !important;
             font-size: 0.875rem;
-            /* Pastikan footer tidak meluber keluar */
             box-sizing: border-box;
         }
     </style>

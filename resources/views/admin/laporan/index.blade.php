@@ -6,12 +6,12 @@
         <div class="d-flex justify-content-between align-items-center mb-5 animate-fade-in">
             <div>
                 <h2 class="dashboard-title fw-black mb-1">
-                    <i class="fas fa-file-invoice text-primary me-2"></i>Pusat Laporan
+                    Pusat Laporan
                 </h2>
                 <p class="dashboard-sub">Analisis dan unduh data transaksi perpustakaan secara real-time.</p>
             </div>
             <div class="d-none d-md-block">
-                
+
             </div>
         </div>
 

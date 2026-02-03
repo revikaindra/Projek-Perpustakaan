@@ -3,7 +3,7 @@
 @section('content')
     <div class="container-fluid px-4 py-4 animate-fade-in">
 
-        {{-- Alert Peringatan Keterlambatan --}}
+        
         @php
             $adaKeterlambatan = $peminjamanAktif->contains(function ($pinjam) {
                 return \Carbon\Carbon::parse($pinjam->tanggal_kembali)->startOfDay()->isPast();
@@ -25,13 +25,11 @@
             </div>
         @endif
 
-        {{-- Header Selamat Datang --}}
         <div class="mb-4">
-            <h3 class="fw-bold" style="color:#1f3c4d">Halo, {{ Auth::user()->name }}! 👋</h3>
+            <h3 class="fw-bold" style="color:#1f3c4d">Halo, {{ Auth::user()->name }}! </h3>
             <p class="text-muted">Akses layanan perpustakaan digital dalam satu dashboard.</p>
         </div>
 
-        {{-- Ringkasan Kartu --}}
         <div class="row g-4 mb-4">
             <div class="col-md-4">
                 <div class="card border-0 shadow-sm rounded-4 p-4 bg-gradient-primary text-white h-100">
@@ -80,9 +78,7 @@
             </div>
         </div>
 
-        {{-- Konten Utama: Tabel & Rekomendasi --}}
         <div class="row g-4">
-            {{-- Tabel Pinjaman Aktif (Kiri) --}}
             <div class="col-lg-8">
                 <div class="card border-0 shadow-sm rounded-4 h-100">
                     <div class="card-header bg-white border-0 py-3 d-flex justify-content-between align-items-center">
@@ -108,7 +104,6 @@
                                                     <span class="fw-bold text-dark d-block">
                                                         {{ $detail->buku->judul ?? 'Judul Tidak Tersedia' }}
                                                     </span>
-                                                    {{-- Kode Buku telah dihapus --}}
                                                 </td>
                                                 <td>
                                                     <div class="d-flex flex-column">
@@ -163,7 +158,6 @@
                 </div>
             </div>
 
-            {{-- Rekomendasi Buku (Kanan) --}}
             <div class="col-lg-4">
                 <div class="card border-0 shadow-sm rounded-4 h-100">
                     <div class="card-body d-flex flex-column">

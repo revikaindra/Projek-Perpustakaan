@@ -99,7 +99,6 @@
     </div>
 
     <style>
-        /* CSS Khusus Detail Event Liquid Glass */
         .glass-container {
             background: rgba(255, 255, 255, 0.45);
             backdrop-filter: blur(15px);
@@ -128,7 +127,6 @@
             line-height: 1.8;
         }
 
-        /* Animasi */
         .animate-fade-in {
             animation: fadeIn 0.8s ease-out;
         }

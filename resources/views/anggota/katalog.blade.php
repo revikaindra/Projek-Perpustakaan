@@ -2,12 +2,10 @@
 
 @section('content')
     <div class="dashboard-container">
-        {{-- Hero/Title Section --}}
         <div class="text-center py-4 mb-5 animate-slide-down">
             <h2 class="fw-bold text-dark mb-2 display-6" style="letter-spacing: -1.5px;">
                 <span class="text-primary">Katalog</span> Buku
             </h2>
-            {{-- Bar Pencarian --}}
             <form action="{{ route('anggota.katalog') }}" method="GET" class="d-flex justify-content-center mt-4">
                 <div class="search-container col-md-8 col-lg-6">
                     <div class="input-group shadow-sm rounded-pill bg-white p-2 border">
@@ -22,7 +20,6 @@
             </form>
         </div>
 
-        {{-- Alert Tips --}}
         <div class="alert alert-info border-0 shadow-sm rounded-4 d-flex align-items-center mb-4 animate-fade-in"
             style="background: rgba(13, 110, 253, 0.08);">
             <i class="fas fa-info-circle text-primary fs-4 me-3"></i>
@@ -33,12 +30,10 @@
             </div>
         </div>
 
-        {{-- Daftar Buku --}}
         <div class="row g-4">
             @forelse($buku as $b)
                 <div class="col-6 col-md-4 col-lg-3 animate-fade-in">
                     <div class="book-card h-100 shadow-sm border-0 d-flex flex-column bg-white overflow-hidden">
-                        {{-- Cover: Bersih dengan Efek Zoom --}}
                         <div class="book-image-wrapper p-2">
                             <div class="overflow-hidden rounded-4 shadow-sm">
                                 @if ($b->cover)
@@ -66,7 +61,6 @@
                                 <p class="text-muted small mb-2">Tersedia: <span
                                         class="text-dark fw-bold">{{ $b->stok }} eks</span></p>
 
-                                {{-- Statistik Rating --}}
                                 @php
                                     $avgRating = $b->ratings->avg('skor') ?? 0;
                                     $fullStars = floor($avgRating);
@@ -109,7 +103,6 @@
     </div>
 
     <style>
-        /* Kontrol Baris Judul */
         .text-truncate-2 {
             display: -webkit-box;
             -webkit-line-clamp: 2;
@@ -120,7 +113,6 @@
             height: 2.8em;
         }
 
-        /* Kartu Buku */
         .book-card {
             border-radius: 20px;
             transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
@@ -131,7 +123,6 @@
             box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08) !important;
         }
 
-        /* Gambar & Animasi */
         .book-img {
             height: 220px;
             width: 100%;
