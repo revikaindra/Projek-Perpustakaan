@@ -29,7 +29,6 @@ class PublicController extends Controller
             ->latest()
             ->paginate(12);
 
-        // 3. Pastikan 'bukuPopuler' masuk ke dalam compact
         return view('public.dashboard', compact('buku', 'bukuPopuler'));
     }
 

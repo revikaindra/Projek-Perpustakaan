@@ -11,12 +11,12 @@ class DetailPeminjaman extends Model
 
     protected $table = 'detail_peminjaman';
 
-    protected $primaryKey = 'id_detail_peminjaman'; // ✔ SESUAI MIGRATION
+    protected $primaryKey = 'id_detail_peminjaman';
 
     protected $fillable = [
         'peminjaman_id',
         'buku_id',
-        'jumlah', // ✔ WAJIB
+        'jumlah', 
     ];
 
     public function peminjaman()

@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Rating; // 1. WAJIB: Import Model Rating agar tidak "Class not found"
+use App\Models\Rating; 
 use Illuminate\Http\Request;
 
 class RatingController extends Controller

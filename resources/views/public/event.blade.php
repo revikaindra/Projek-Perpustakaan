@@ -99,7 +99,6 @@
             color: #0d6efd !important;
         }
 
-        /* Animasi masuk */
         @keyframes fadeInUp {
             from {
                 opacity: 0;

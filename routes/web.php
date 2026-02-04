@@ -64,7 +64,7 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
     Route::get('/laporan/rekap', [LaporanController::class, 'rekap'])
         ->name('laporan.rekap');
 
-    // Resource Controllers
+    
     Route::resource('event', EventController::class);
     Route::resource('buku', BukuController::class)->except(['show']);
     Route::resource('kategori', KategoriController::class);

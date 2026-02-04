@@ -25,7 +25,6 @@ class Anggota extends Model
 
     protected $hidden = ['password'];
 
-    // Tambahkan relasi ini
     public function user()
     {
         return $this->hasOne(User::class, 'id_anggota', 'id_anggota');
