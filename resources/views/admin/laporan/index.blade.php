@@ -17,7 +17,6 @@
 
         <div class="row g-4 justify-content-center">
 
-            {{-- LAPORAN PEMINJAMAN --}}
             <div class="col-md-4 animate-slide-up" style="animation-delay: 0.1s;">
                 <a href="{{ route('laporan.peminjaman') }}" class="laporan-card text-decoration-none">
                     <div class="card laporan-box border-0 shadow-sm h-100 position-relative overflow-hidden">
@@ -33,13 +32,11 @@
                                 <i class="fas fa-arrow-right text-primary small"></i>
                             </div>
                         </div>
-                        {{-- Decorative Circle --}}
                         <div class="deco-circle bg-primary opacity-05"></div>
                     </div>
                 </a>
             </div>
 
-            {{-- LAPORAN PENGEMBALIAN --}}
             <div class="col-md-4 animate-slide-up" style="animation-delay: 0.2s;">
                 <a href="{{ route('laporan.pengembalian') }}" class="laporan-card text-decoration-none">
                     <div class="card laporan-box border-0 shadow-sm h-100 position-relative overflow-hidden">
@@ -60,7 +57,6 @@
                 </a>
             </div>
 
-            {{-- REKAP --}}
             <div class="col-md-4 animate-slide-up" style="animation-delay: 0.3s;">
                 <a href="{{ route('laporan.rekap') }}" class="laporan-card text-decoration-none">
                     <div class="card laporan-box border-0 shadow-sm h-100 position-relative overflow-hidden">
@@ -85,7 +81,6 @@
     </div>
 
     <style>
-        /* Upgrade Laporan Box */
         .laporan-box {
             border-radius: 24px !important;
             transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
@@ -101,7 +96,6 @@
             transform: scale(1.1) rotate(5deg);
         }
 
-        /* Icon Styling */
         .laporan-icon {
             width: 80px;
             height: 80px;
@@ -113,7 +107,6 @@
             transition: all 0.3s ease;
         }
 
-        /* Soft Backgrounds */
         .bg-primary-soft {
             background-color: #eef6ff;
             color: #3b82f6;
@@ -129,7 +122,6 @@
             color: #f59e0b;
         }
 
-        /* Decorative element */
         .deco-circle {
             position: absolute;
             width: 100px;
@@ -143,7 +135,6 @@
             opacity: 0.05;
         }
 
-        /* Animations */
         .animate-fade-in {
             animation: fadeIn 0.8s ease-out forwards;
         }

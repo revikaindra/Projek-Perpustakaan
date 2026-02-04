@@ -9,7 +9,6 @@ use Illuminate\Support\Facades\DB;
 
 class PengembalianController extends Controller
 {
-    // Halaman daftar pengembalian
     public function index()
     {
         $peminjaman = Peminjaman::with(['anggota', 'detail.buku'])
@@ -19,7 +18,6 @@ class PengembalianController extends Controller
         return view('admin.pengembalian.index', compact('peminjaman'));
     }
 
-    // Proses pengembalian
     public function store(Request $request)
     {
         $cek = Pengembalian::where('peminjaman_id', $request->peminjaman_id)->exists();
@@ -32,7 +30,6 @@ class PengembalianController extends Controller
                 ->where('id_peminjaman', $request->peminjaman_id)
                 ->firstOrFail();
 
-            // logika tnggl
             $tanggalSeharusnyaKembali = \Carbon\Carbon::parse($peminjaman->tanggal_kembali)->startOfDay();
             $hariIni = now()->startOfDay();
 
@@ -41,7 +38,6 @@ class PengembalianController extends Controller
                 $hariTerlambat = $tanggalSeharusnyaKembali->diffInDays($hariIni);
             }
 
-            // hitung denda
             $jumlahBuku = $peminjaman->detail->sum('jumlah');
             $totalDenda = ($hariTerlambat * 2000) * $jumlahBuku;
 
@@ -51,7 +47,6 @@ class PengembalianController extends Controller
                 'denda' => $totalDenda,
             ]);
 
-            // pngmbalian stok
             foreach ($peminjaman->detail as $detail) {
                 if ($detail->buku) {
                     $detail->buku->increment('stok', $detail->jumlah);

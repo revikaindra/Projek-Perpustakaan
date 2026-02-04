@@ -9,7 +9,6 @@ use Illuminate\Support\Facades\Storage;
 
 class BukuController extends Controller
 {
-    //tampilan buku di dashboard public
     public function dashboard()
     {
         $buku = Buku::with('ratings')
@@ -19,7 +18,6 @@ class BukuController extends Controller
 
         return view('public.dashboard', compact('buku'));
     }
-//dftr bku admn
     public function index()
     {
         $buku = Buku::with('kategori')->get();
@@ -101,7 +99,6 @@ class BukuController extends Controller
     {
         $q = $request->query('q');
 
-        // 1. Ambil data rekomendasi 
         $bukuPopuler = \App\Models\Buku::withAvg('ratings', 'skor')
             ->withCount('ratings')
             ->orderBy('ratings_avg_skor', 'desc')
@@ -109,7 +106,6 @@ class BukuController extends Controller
             ->take(4)
             ->get();
 
-        // 2. Ambil hasil pencarian
         $buku = \App\Models\Buku::with(['ratings'])
             ->withCount('ratings')
             ->where('judul', 'like', '%'.$q.'%')

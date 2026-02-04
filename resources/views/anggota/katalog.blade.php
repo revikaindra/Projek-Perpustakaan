@@ -135,7 +135,6 @@
             filter: brightness(0.9);
         }
 
-        /* Animasi Masuk */
         @keyframes slideDown {
             from {
                 opacity: 0;

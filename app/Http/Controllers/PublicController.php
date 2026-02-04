@@ -11,7 +11,7 @@ class PublicController extends Controller
     {
         $q = $request->query('q');
 
-        // rekomendasi
+        
         $bukuPopuler = Buku::withAvg('ratings', 'skor')
             ->withCount('ratings')
             ->orderBy('ratings_avg_skor', 'desc')
@@ -19,7 +19,6 @@ class PublicController extends Controller
             ->take(4)
             ->get();
 
-        // katalog
         $buku = Buku::with(['ratings'])
             ->withCount('ratings')
             ->when($q, function ($query) use ($q) {
@@ -36,7 +35,6 @@ class PublicController extends Controller
     {
         $item = Buku::with(['ratings.anggota'])->findOrFail($id);
 
-        // menghitung rata-rata rating
         $avgRating = $item->ratings->avg('skor') ?? 0;
 
         return view('public.buku_detail', compact('item', 'avgRating'));

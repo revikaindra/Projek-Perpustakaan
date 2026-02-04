@@ -15,7 +15,6 @@ class CheckRole
      */
     public function handle(Request $request, Closure $next, ...$roles)
     {
-        // Jika user belum login atau role user tidak ada dalam daftar yang diizinkan
         if (! Auth::check() || ! in_array(Auth::user()->role, $roles)) {
             return redirect('/')->with('error', 'Anda tidak memiliki akses ke halaman ini.');
         }

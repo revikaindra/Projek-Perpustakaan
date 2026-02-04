@@ -19,7 +19,6 @@ class LaporanController extends Controller
     {
         $query = Peminjaman::with(['anggota', 'detail.buku']);
 
-        // filter nama/id
         if ($request->filled('cari')) {
             $query->whereHas('anggota', function ($q) use ($request) {
                 $q->where('nama', 'like', '%'.$request->cari.'%')
@@ -27,7 +26,6 @@ class LaporanController extends Controller
             });
         }
 
-        // filter tanggal
         if ($request->filled('dari') && $request->filled('sampai')) {
             $query->whereBetween('tanggal_pinjam', [$request->dari, $request->sampai]);
         }
@@ -65,22 +63,18 @@ class LaporanController extends Controller
         $bulan = $request->bulan ?? date('m');
         $tahun = $request->tahun ?? date('Y');
 
-        // total peminjaman
         $totalPeminjaman = Peminjaman::whereMonth('tanggal_pinjam', $bulan)
             ->whereYear('tanggal_pinjam', $tahun)
             ->count();
 
-        // total pengembalian
         $totalPengembalian = Pengembalian::whereMonth('tanggal_kembali', $bulan)
             ->whereYear('tanggal_kembali', $tahun)
             ->count();
 
-        // total denda
         $totalDenda = Pengembalian::whereMonth('tanggal_kembali', $bulan)
             ->whereYear('tanggal_kembali', $tahun)
             ->sum('denda');
 
-        // GRAFIK
         $aktivitas = Peminjaman::select(
             DB::raw('MONTH(tanggal_pinjam) as bulan'),
             DB::raw('COUNT(*) as total')
@@ -97,7 +91,6 @@ class LaporanController extends Controller
 
         $aktivitas = $bulanLengkap;
 
-        // buku fav
         $bukuTerbanyak = DetailPeminjaman::select(
             'buku.judul',
             DB::raw('SUM(detail_peminjaman.jumlah) as total')
@@ -108,7 +101,6 @@ class LaporanController extends Controller
             ->limit(5)
             ->get();
 
-        // anggota aktif
         $anggotaAktif = Peminjaman::select(
             'anggota.nama',
             DB::raw('COUNT(*) as total')

@@ -12,10 +12,8 @@ return new class extends Migration
     public function up()
     {
         Schema::table('users', function (Blueprint $table) {
-            // Kita gunakan unsignedInteger agar sama dengan tipe INT di tabel anggota Anda
             $table->unsignedInteger('id_anggota')->nullable()->after('role');
 
-            // Buat relasi foreign key
             $table->foreign('id_anggota')
                 ->references('id_anggota')
                 ->on('anggota')

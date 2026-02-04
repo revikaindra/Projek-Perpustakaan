@@ -59,7 +59,6 @@ class PeminjamanController extends Controller
                         'buku_id' => $buku_id,
                         'jumlah' => 1,
                     ]);
-                    // Kurangi Stok
                     $buku->decrement('stok', 1);
                 }
             });

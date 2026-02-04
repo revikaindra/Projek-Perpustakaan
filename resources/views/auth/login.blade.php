@@ -69,7 +69,6 @@
             background-color: #f8fbff;
         }
 
-        /* Posisi Ikon Mata */
         .toggle-password {
             position: absolute;
             right: 15px;

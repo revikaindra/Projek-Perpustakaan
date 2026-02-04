@@ -120,7 +120,6 @@
         }
 
 
-        /* --- HEADER FIX --- */
         .header {
             background-color: #ffffff;
             padding: 18px 30px;
@@ -136,12 +135,10 @@
             color: #005f7d;
         }
 
-        /* --- KONTEN AREA FIX --- */
         main.content {
             background: #c9eff6;
             padding: 35px 50px;
             min-width: 0;
-            /* Tambahkan ini agar konten fleksibel */
             width: auto;
         }
 

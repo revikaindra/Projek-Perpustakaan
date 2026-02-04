@@ -2,7 +2,6 @@
 
 @section('content')
     <div class="container py-4 animate-fade-in">
-        {{-- Header Section --}}
         <div class="d-flex justify-content-between align-items-center mb-4">
             <div>
                 <h3 class="fw-bold text-primary mb-1" style="letter-spacing: -1px;">Data Kategori</h3>
@@ -13,7 +12,6 @@
             </a>
         </div>
 
-        {{-- Alert Success --}}
         @if (session('success'))
             <div class="alert glass-alert border-0 shadow-sm rounded-4 mb-4 animate-fade-in">
                 <div class="d-flex align-items-center text-success">
@@ -23,7 +21,6 @@
             </div>
         @endif
 
-        {{-- Table Card --}}
         <div class="card border-0 shadow-sm glass-card overflow-hidden">
             <div class="table-responsive">
                 <table class="table table-hover align-middle mb-0">
@@ -42,7 +39,6 @@
                                     <span class="text-muted fw-bold">#{{ $loop->iteration }}</span>
                                 </td>
                                 <td>
-                                    {{-- Ikon dihapus, hanya menyisakan teks nama kategori --}}
                                     <span class="fw-bold text-dark ms-1">{{ $k->nama_kategori }}</span>
                                 </td>
                                 <td class="text-center">
@@ -82,7 +78,6 @@
     </div>
 
     <style>
-        /* Glass Card Effect */
         .glass-card {
             background: rgba(255, 255, 255, 0.6);
             backdrop-filter: blur(15px);
@@ -96,7 +91,6 @@
             letter-spacing: 0.5px;
         }
 
-        /* Pill Action Buttons */
         .btn-pill-edit {
             background-color: #fff9e6 !important;
             color: #856404 !important;

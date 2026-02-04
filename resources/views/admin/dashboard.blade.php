@@ -2,13 +2,11 @@
 
 @section('content')
     <div class="container py-4 animate-fade-in">
-        {{-- Header Section --}}
         <div class="mb-5">
             <h2 class="fw-bold text-primary mb-1" style="letter-spacing: -1px;">Selamat Datang Admin Litera! </h2>
             <p class="text-muted">Pantau statistik dan aktivitas perpustakaan Anda dalam satu dasbor.</p>
         </div>
 
-        {{-- Stats Grid --}}
         <div class="row g-4">
             <div class="col-md-6 col-lg-3">
                 <div class="stats-card p-4 h-100">
@@ -72,7 +70,6 @@
     </div>
 
     <style>
-        /* Stats Card Glassmorphism */
         .stats-card {
             background: rgba(255, 255, 255, 0.6);
             backdrop-filter: blur(15px);
@@ -89,7 +86,6 @@
             box-shadow: 0 15px 35px rgba(13, 110, 253, 0.1);
         }
 
-        /* Penyeimbang Tinggi */
         .h-100 {
             height: 100%;
         }
@@ -109,7 +105,6 @@
             font-size: 1.25rem;
         }
 
-        /* Soft Colors */
         .bg-primary-soft {
             background: rgba(13, 110, 253, 0.1);
         }
@@ -126,7 +121,6 @@
             background: rgba(13, 202, 240, 0.1);
         }
 
-        /* Pulse Indicator */
         .pulse-indicator {
             width: 8px;
             height: 8px;

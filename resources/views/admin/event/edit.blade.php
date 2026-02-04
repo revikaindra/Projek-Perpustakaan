@@ -3,7 +3,7 @@
 @section('content')
     <div class="container py-4 animate-fade-in">
         <div class="mb-4">
-            <h3 class="fw-bold text-primary mb-1" style="letter-spacing: -1px;">✏️ Perbarui Event</h3>
+            <h3 class="fw-bold text-primary mb-1" style="letter-spacing: -1px;"> Perbarui Event</h3>
             <p class="text-muted small">Sesuaikan detail acara dan pantau status publikasi event Anda.</p>
         </div>
 
@@ -40,9 +40,9 @@
                             <div class="col-md-6">
                                 <label class="form-label fw-bold text-dark small text-uppercase">Status Event</label>
                                 <select name="status" class="form-select custom-input">
-                                    <option value="active" {{ $event->status == 'active' ? 'selected' : '' }}>🟢 Active</option>
-                                    <option value="selesai" {{ $event->status == 'selesai' ? 'selected' : '' }}>⚪ Selesai</option>
-                                    <option value="batal" {{ $event->status == 'batal' ? 'selected' : '' }}>🔴 Batal</option>
+                                    <option value="active" {{ $event->status == 'active' ? 'selected' : '' }}> Active</option>
+                                    <option value="selesai" {{ $event->status == 'selesai' ? 'selected' : '' }}> Selesai</option>
+                                    <option value="batal" {{ $event->status == 'batal' ? 'selected' : '' }}> Batal</option>
                                 </select>
                             </div>
 

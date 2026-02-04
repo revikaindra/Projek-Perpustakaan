@@ -3,7 +3,7 @@
 @section('content')
     <div class="container py-4 animate-fade-in">
         <div class="mb-4">
-            <h3 class="fw-bold text-primary mb-1" style="letter-spacing: -1px;">📅 Buat Event Baru</h3>
+            <h3 class="fw-bold text-primary mb-1" style="letter-spacing: -1px;"> Buat Event Baru</h3>
             <p class="text-muted small">Publikasikan acara perpustakaan agar dapat dilihat oleh seluruh anggota.</p>
         </div>
 

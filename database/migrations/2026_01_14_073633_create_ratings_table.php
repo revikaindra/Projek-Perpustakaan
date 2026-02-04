@@ -16,7 +16,6 @@ return new class extends Migration
         Schema::create('ratings', function (Blueprint $table) {
             $table->id();
 
-            // Keduanya diubah menjadi unsignedInteger agar cocok dengan increments
             $table->unsignedInteger('buku_id');
             $table->unsignedInteger('anggota_id');
 
@@ -24,10 +23,8 @@ return new class extends Migration
             $table->text('ulasan')->nullable();
             $table->timestamps();
 
-            // Relasi ke tabel buku
             $table->foreign('buku_id')->references('id_buku')->on('buku')->onDelete('cascade');
 
-            // Relasi ke tabel anggota
             $table->foreign('anggota_id')->references('id_anggota')->on('anggota')->onDelete('cascade');
         });
     }

@@ -3,7 +3,7 @@
 @section('content')
     <div class="container py-4 animate-fade-in">
         <div class="mb-4">
-            <h3 class="fw-bold text-primary mb-1" style="letter-spacing: -1px;">🏷️ Tambah Kategori</h3>
+            <h3 class="fw-bold text-primary mb-1" style="letter-spacing: -1px;"> Tambah Kategori</h3>
             <p class="text-muted small">Kelola klasifikasi buku untuk memudahkan pencarian koleksi.</p>
         </div>
 

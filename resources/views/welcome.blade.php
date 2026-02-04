@@ -2,7 +2,6 @@
 
 @section('content')
 
-{{-- HERO --}}
 <section style="background:#d7f2f7; padding:40px 0;">
     <div style="max-width:1000px; margin:auto; padding:0 20px;">
         <h1 style="font-size:32px; font-weight:bold; color:#2b6c94;">
@@ -14,7 +13,6 @@
     </div>
 </section>
 
-{{-- SEARCH --}}
 <section style="max-width:1000px; margin:20px auto; padding:0 20px;">
     <div style="background:white; padding:15px; border-radius:12px; box-shadow:0 2px 10px rgba(0,0,0,0.05); display:flex; gap:10px;">
         <input type="text" placeholder="Cari judul buku..." style="flex:1; border:1px solid #ccc; border-radius:8px; padding:10px;">
@@ -24,10 +22,9 @@
     </div>
 </section>
 
-{{-- KATALOG --}}
 <section style="max-width:1000px; margin:30px auto; padding:0 20px;">
     <h2 style="font-size:22px; font-weight:bold; color:#2b6c94; margin-bottom:12px;">
-        📚 Katalog Buku
+         Katalog Buku
     </h2>
 
     <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:18px;">
@@ -47,7 +44,6 @@
     </div>
 </section>
 
-{{-- EVENT --}}
 <section style="max-width:1000px; margin:30px auto; padding:0 20px;">
     <h2 style="font-size:22px; font-weight:bold; color:#2b6c94; margin-bottom:10px;">
         📢 Pengumuman & Event
@@ -65,7 +61,6 @@
 <footer class="main-footer">
     <div class="footer-content">
         <div class="row g-4">
-            {{-- Kolom 1: Branding --}}
             <div class="col-lg-4 col-md-6">
                 <div class="footer-brand">
                     <div class="brand-icon-footer">📘</div>
@@ -81,7 +76,6 @@
                 </div>
             </div>
 
-            {{-- Kolom 2: Navigasi Cepat --}}
             <div class="col-lg-2 col-md-6">
                 <h5 class="footer-title">Navigasi</h5>
                 <ul class="footer-links">
@@ -91,7 +85,6 @@
                 </ul>
             </div>
 
-            {{-- Kolom 3: Layanan --}}
             <div class="col-lg-3 col-md-6">
                 <h5 class="footer-title">Layanan</h5>
                 <ul class="footer-links">
@@ -101,7 +94,6 @@
                 </ul>
             </div>
 
-            {{-- Kolom 4: Kontak --}}
             <div class="col-lg-3 col-md-6">
                 <h5 class="footer-title">Kontak Kami</h5>
                 <ul class="footer-contact">

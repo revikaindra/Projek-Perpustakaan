@@ -17,7 +17,6 @@ class AnggotaDashboardController extends Controller
 
         $id_dari_session = $user->id_anggota;
 
-        // permintaan le tabel peminjaman menggunakan 'anggota_id'
         $peminjamanAktif = Peminjaman::with('buku')
             ->where('anggota_id', $id_dari_session)
             ->where('status', 'dipinjam')
@@ -59,7 +58,6 @@ class AnggotaDashboardController extends Controller
 
         $query = Buku::query();
 
-        // filter berdasarkan judul atau kategori
         if ($search) {
             $query->where('judul', 'LIKE', "%{$search}%")
                 ->orWhereHas('kategori', function ($q) use ($search) {
@@ -67,7 +65,6 @@ class AnggotaDashboardController extends Controller
                 });
         }
 
-        // Ambil data
         $buku = $query->latest()->paginate(8)->withQueryString();
 
         return view('anggota.katalog', compact('buku'));
@@ -100,7 +97,6 @@ class AnggotaDashboardController extends Controller
 
         $user->save();
 
-        // Update tabel anggota
         Anggota::where('id_anggota', $user->id_anggota)->update([
             'nama' => $request->name,
             'email' => $request->email,

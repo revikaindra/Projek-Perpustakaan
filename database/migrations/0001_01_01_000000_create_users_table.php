@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('users', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->string('email')->unique();  // login pakai email
+            $table->string('email')->unique();  
             $table->string('password');
             $table->enum('role', ['admin', 'anggota'])->default('anggota');
             $table->enum('status', ['aktif', 'nonaktif'])->default('aktif');

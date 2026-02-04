@@ -15,7 +15,6 @@ class RatingController extends Controller
             'ulasan' => 'nullable|string',
         ]);
 
-        // mngmbil id
         $idAnggota = auth()->user()->id_anggota;
 
         if (! $idAnggota) {
@@ -57,7 +56,6 @@ class RatingController extends Controller
                 return back()->with('error', 'Anda tidak memiliki akses untuk menghapus ulasan ini.');
             }
 
-            // Hapus data
             $rating->delete();
 
             return back()->with('success', 'Ulasan berhasil dihapus.');

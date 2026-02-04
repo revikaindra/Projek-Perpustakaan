@@ -58,7 +58,6 @@
                                             placeholder="Pilih buku dulu...">
                                     </div>
 
-                                    {{-- Tombol --}}
                                     <div class="mt-5 d-flex gap-2">
                                         <button type="submit" class="btn btn-primary px-5 rounded-pill shadow-sm fw-bold">
                                             Proses Pinjam
@@ -142,7 +141,7 @@
                     if (!tglPinjamVal) return;
 
                     let date = new Date(tglPinjamVal);
-                    let tambahanHari = jumlahBuku * 2; // Aturan: 1 buku = 2 hari
+                    let tambahanHari = jumlahBuku * 2; 
 
                     if (tambahanHari > 0) {
                         date.setDate(date.getDate() + tambahanHari);
