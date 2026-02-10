@@ -24,6 +24,7 @@
                         </thead>
                         <tbody>
                             @forelse($semuaRiwayat as $item)
+                                @foreach($item->detail as $detail)
                                 <tr>
                                     <td class="ps-4">
                                         <div class="d-flex align-items-center">
@@ -31,7 +32,6 @@
                                                 <i class="fas fa-history"></i>
                                             </div>
                                             <div>
-                                                @php $detail = $item->detail->first(); @endphp
                                                 @if ($detail && $detail->buku)
                                                     <a href="{{ route('public.buku.detail', ['id' => $detail->buku_id]) }}"
                                                         class="text-decoration-none">
@@ -81,12 +81,12 @@
                                             @if (!$dataRating)
                                                 <button class="btn btn-sm btn-warning rounded-pill px-3 fw-bold shadow-sm"
                                                     data-bs-toggle="modal"
-                                                    data-bs-target="#modalRating{{ $item->id_peminjaman }}">
+                                                    data-bs-target="#modalRating{{ $item->id_peminjaman }}-{{ $detail->id_detail_peminjaman }}">
                                                     <i class="fas fa-star me-1"></i> Beri Rating
                                                 </button>
 
                                                 <div class="modal fade text-start"
-                                                    id="modalRating{{ $item->id_peminjaman }}" tabindex="-1"
+                                                    id="modalRating{{ $item->id_peminjaman }}-{{ $detail->id_detail_peminjaman }}" tabindex="-1"
                                                     aria-hidden="true">
                                                     <div class="modal-dialog modal-dialog-centered">
                                                         <div class="modal-content border-0 shadow rounded-4">
@@ -106,10 +106,10 @@
                                                                         @for ($i = 5; $i >= 1; $i--)
                                                                             <input type="radio" name="skor"
                                                                                 value="{{ $i }}"
-                                                                                id="star{{ $i }}-{{ $item->id_peminjaman }}"
+                                                                                id="star{{ $i }}-{{ $item->id_peminjaman }}-{{ $detail->id_detail_peminjaman }}"
                                                                                 required>
                                                                             <label
-                                                                                for="star{{ $i }}-{{ $item->id_peminjaman }}">★</label>
+                                                                                for="star{{ $i }}-{{ $item->id_peminjaman }}-{{ $detail->id_detail_peminjaman }}">★</label>
                                                                         @endfor
                                                                     </div>
                                                                     <textarea name="ulasan" class="form-control rounded-3" placeholder="Tuliskan ulasan Anda..." required></textarea>
@@ -195,6 +195,7 @@
                                         @endif
                                     </td>
                                 </tr>
+                                @endforeach
                             @empty
                                 <tr>
                                     <td colspan="5" class="text-center py-5 text-muted">Belum ada riwayat transaksi.

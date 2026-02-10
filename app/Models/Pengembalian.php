@@ -17,6 +17,8 @@ class Pengembalian extends Model
         'peminjaman_id',
         'tanggal_kembali',
         'denda',
+        'kondisi',
+        'denda_kondisi',
     ];
 
     public function peminjaman()

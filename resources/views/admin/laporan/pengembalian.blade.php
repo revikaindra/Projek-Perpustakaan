@@ -59,7 +59,7 @@
                             <th class="ps-4 py-3 text-secondary small fw-bold" width="50">NO</th>
                             <th class="py-3 text-secondary small fw-bold">ANGGOTA</th>
                             <th class="py-3 text-secondary small fw-bold">RIWAYAT TANGGAL</th>
-                            <th class="py-3 text-secondary small fw-bold">BUKU KEMBALI</th>
+                            <th class="py-3 text-secondary small fw-bold">BUKU KEMBALI & KONDISI</th>
                             <th class="py-3 text-secondary small fw-bold text-center">DENDA</th>
                         </tr>
                     </thead>
@@ -86,24 +86,57 @@
                                     </div>
                                 </td>
                                 <td>
-                                    <div class="d-flex flex-wrap gap-1">
+                                    <div class="d-flex flex-column gap-2">
                                         @foreach ($item->peminjaman->detail as $detail)
-                                            <div class="badge-buku shadow-sm">
-                                                <i class="fas fa-book-reader me-1 text-success"></i>
-                                                {{ $detail->buku->judul ?? 'Buku dihapus' }}
-                                                <span class="ms-1 text-muted">({{ $detail->jumlah }})</span>
+                                            <div class="d-flex align-items-center justify-content-between bg-light rounded-3 p-2">
+                                                <div>
+                                                    <i class="fas fa-book-reader me-1 text-primary"></i>
+                                                    <span class="fw-semibold">{{ $detail->buku->judul ?? 'Buku dihapus' }}</span>
+                                                    <span class="text-muted small">({{ $detail->jumlah }})</span>
+                                                </div>
+                                                <div>
+                                                    @if ($detail->kondisi === 'baik')
+                                                        <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1 rounded-pill small">
+                                                            <i class="fas fa-check-circle me-1"></i>Baik
+                                                        </span>
+                                                    @elseif ($detail->kondisi === 'rusak')
+                                                        <span class="badge bg-warning-subtle text-warning border border-warning-subtle px-2 py-1 rounded-pill small">
+                                                            <i class="fas fa-exclamation-triangle me-1"></i>Rusak
+                                                            @if($detail->denda_kondisi > 0)
+                                                                <br><small class="text-muted">Rp {{ number_format($detail->denda_kondisi, 0, ',', '.') }}</small>
+                                                            @endif
+                                                        </span>
+                                                    @elseif ($detail->kondisi === 'hilang')
+                                                        <span class="badge bg-danger-subtle text-danger border border-danger-subtle px-2 py-1 rounded-pill small">
+                                                            <i class="fas fa-times-circle me-1"></i>Hilang
+                                                            @if($detail->denda_kondisi > 0)
+                                                                <br><small class="text-muted">Rp {{ number_format($detail->denda_kondisi, 0, ',', '.') }}</small>
+                                                            @endif
+                                                        </span>
+                                                    @else
+                                                        <span class="badge bg-secondary-subtle text-secondary px-2 py-1 rounded-pill small">-</span>
+                                                    @endif
+                                                </div>
                                             </div>
                                         @endforeach
                                     </div>
                                 </td>
                                 <td class="text-center">
-                                    @if ($item->denda > 0)
+                                    @php
+                                        $totalDenda = ($item->denda ?? 0) + ($item->denda_kondisi ?? 0);
+                                    @endphp
+                                    @if ($totalDenda > 0)
                                         <div class="denda-tag shadow-sm">
-                                            <span class="small">Rp</span> {{ number_format($item->denda, 0, ',', '.') }}
+                                            <span class="small">Rp</span> {{ number_format($totalDenda, 0, ',', '.') }}
                                         </div>
+                                        @if ($item->denda > 0 && $item->denda_kondisi > 0)
+                                            <div class="small text-muted mt-1">
+                                                Terlambat: Rp {{ number_format($item->denda, 0, ',', '.') }}<br>
+                                                Kondisi: Rp {{ number_format($item->denda_kondisi, 0, ',', '.') }}
+                                            </div>
+                                        @endif
                                     @else
-                                        <span
-                                            class="badge bg-success-subtle text-success border border-success-subtle px-3 rounded-pill py-2">
+                                        <span class="badge bg-success-subtle text-success border border-success-subtle px-3 rounded-pill py-2">
                                             <i class="fas fa-check-circle me-1"></i> Lunas
                                         </span>
                                     @endif
@@ -111,7 +144,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="5" class="text-center py-5">
+                                <td colspan="6" class="text-center py-5">
                                     <div class="opacity-25 mb-3"><i class="fas fa-search fa-3x"></i></div>
                                     <h6 class="text-muted">Data pengembalian tidak ditemukan</h6>
                                 </td>

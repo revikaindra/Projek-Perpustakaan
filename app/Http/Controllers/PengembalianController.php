@@ -25,6 +25,13 @@ class PengembalianController extends Controller
         if ($cek) {
             return redirect()->back()->with('error', 'Buku ini sudah diproses kembali sebelumnya!');
         }
+
+        $request->validate([
+            'detail' => 'required|array',
+            'detail.*.kondisi' => 'required|in:baik,rusak,hilang',
+            'detail.*.denda_kondisi' => 'nullable|numeric|min:0',
+        ]);
+
         DB::transaction(function () use ($request) {
             $peminjaman = Peminjaman::with('detail.buku')
                 ->where('id_peminjaman', $request->peminjaman_id)
@@ -39,24 +46,56 @@ class PengembalianController extends Controller
             }
 
             $jumlahBuku = $peminjaman->detail->sum('jumlah');
-            $totalDenda = ($hariTerlambat * 2000) * $jumlahBuku;
+            $dendaTerlambat = ($hariTerlambat * 2000) * $jumlahBuku;
+            
+            $totalDendaKondisi = 0;
+            $kondisiSummary = [];
+            
+            foreach ($request->detail as $index => $detailData) {
+                $detail = $peminjaman->detail[$index] ?? null;
+                if (!$detail) continue;
+
+                $kondisi = $detailData['kondisi'];
+                $dendaKondisi = $kondisi !== 'baik' ? ($detailData['denda_kondisi'] ?? 0) : 0;
+                $totalDendaKondisi += $dendaKondisi;
+                
+                $detail->update([
+                    'kondisi' => $kondisi,
+                    'denda_kondisi' => $dendaKondisi,
+                ]);
+                
+                $kondisiSummary[] = [
+                    'buku' => $detail->buku->judul ?? 'Unknown',
+                    'kondisi' => $kondisi,
+                    'denda' => $dendaKondisi,
+                ];
+
+                if ($kondisi !== 'hilang' && $detail->buku) {
+                    $detail->buku->increment('stok', $detail->jumlah);
+                }
+            }
+            
+            $kondisiList = array_column($kondisiSummary, 'kondisi');
+            if (in_array('hilang', $kondisiList)) {
+                $kondisiKeseluruhan = 'hilang';
+            } elseif (in_array('rusak', $kondisiList)) {
+                $kondisiKeseluruhan = 'rusak';
+            } else {
+                $kondisiKeseluruhan = 'baik';
+            }
 
             \App\Models\Pengembalian::create([
                 'peminjaman_id' => $peminjaman->id_peminjaman,
                 'tanggal_kembali' => now(),
-                'denda' => $totalDenda,
+                'denda' => $dendaTerlambat,
+                'kondisi' => $kondisiKeseluruhan,
+                'denda_kondisi' => $totalDendaKondisi,
             ]);
-
-            foreach ($peminjaman->detail as $detail) {
-                if ($detail->buku) {
-                    $detail->buku->increment('stok', $detail->jumlah);
-                }
-            }
 
             $peminjaman->update(['status' => 'dikembalikan']);
         });
 
         return redirect()->route('pengembalian.index')
-            ->with('success', 'Berhasil! Denda dihitung 1 hari per buku.');
+            ->with('success', 'Pengembalian berhasil diproses!');
     }
 }

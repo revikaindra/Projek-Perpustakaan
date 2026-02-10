@@ -32,10 +32,12 @@ class AnggotaDashboardController extends Controller
     {
         $id_dari_session = Auth::user()->id_anggota;
 
-        $peminjamanAktif = Peminjaman::with('buku')
+        $peminjamanAktif = Peminjaman::with('detail.buku')
             ->where('anggota_id', $id_dari_session)
             ->where('status', 'Dipinjam')
             ->get();
+            
+        $totalPinjam = Peminjaman::where('anggota_id', $id_dari_session)->count();
 
         return view('anggota.buku-saya', compact('peminjamanAktif'));
     }
@@ -44,7 +46,7 @@ class AnggotaDashboardController extends Controller
     {
         $id_dari_session = Auth::user()->id_anggota;
 
-        $semuaRiwayat = Peminjaman::with('buku')
+        $semuaRiwayat = Peminjaman::with('detail.buku')
             ->where('anggota_id', $id_dari_session)
             ->latest()
             ->get();

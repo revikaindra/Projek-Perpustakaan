@@ -83,16 +83,85 @@
                                         @endif
                                     </td>
                                     <td class="text-center">
-                                        <form action="{{ route('pengembalian.store') }}" method="POST"
-                                            id="form-kembali-{{ $p->id_peminjaman }}">
-                                            @csrf
-                                            <input type="hidden" name="peminjaman_id" value="{{ $p->id_peminjaman }}">
-                                            <button type="button"
-                                                onclick="konfirmasiKembali('{{ $p->id_peminjaman }}', '{{ $p->anggota->nama }}', '{{ number_format($denda, 0, ',', '.') }}')"
-                                                class="btn btn-primary rounded-pill btn-sm px-4 fw-bold shadow-sm btn-return">
-                                                Proses Kembali
-                                            </button>
-                                        </form>
+                                        <button type="button"
+                                            class="btn btn-primary rounded-pill btn-sm px-4 fw-bold shadow-sm btn-return"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#modalKembali{{ $p->id_peminjaman }}">
+                                            Proses Kembali
+                                        </button>
+
+                                        <!-- Modal Pengembalian -->
+                                        <div class="modal fade" id="modalKembali{{ $p->id_peminjaman }}" tabindex="-1" aria-hidden="true">
+                                            <div class="modal-dialog modal-dialog-centered modal-lg">
+                                                <div class="modal-content border-0 shadow rounded-4">
+                                                    <div class="modal-header border-0 pb-0">
+                                                        <h5 class="modal-title fw-bold">Proses Pengembalian</h5>
+                                                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                                    </div>
+                                                    <form action="{{ route('pengembalian.store') }}" method="POST"
+                                                        id="form-kembali-{{ $p->id_peminjaman }}">
+                                                        @csrf
+                                                        <input type="hidden" name="peminjaman_id" value="{{ $p->id_peminjaman }}">
+                                                        <div class="modal-body text-start p-4">
+                                                            <div class="mb-3">
+                                                                <p class="mb-1"><strong>Peminjam:</strong> {{ $p->anggota->nama }}</p>
+                                                                <p class="mb-1"><strong>Denda Keterlambatan:</strong> 
+                                                                    <span class="{{ $denda > 0 ? 'text-danger fw-bold' : 'text-success' }}">
+                                                                        Rp {{ number_format($denda, 0, ',', '.') }}
+                                                                    </span>
+                                                                </p>
+                                                            </div>
+                                                            
+                                                            <hr>
+                                                            <h6 class="fw-bold mb-3"><i class="fas fa-book me-2"></i>Kondisi Setiap Buku</h6>
+                                                            
+                                                            @foreach($p->detail as $index => $d)
+                                                                <div class="card bg-light border-0 rounded-3 p-3 mb-3">
+                                                                    <div class="d-flex align-items-center mb-2">
+                                                                        <i class="fas fa-book-open text-primary me-2"></i>
+                                                                        <strong>{{ $d->buku->judul ?? 'Buku Tidak Ditemukan' }}</strong>
+                                                                        <span class="badge bg-secondary ms-2">{{ $d->jumlah }} eksemplar</span>
+                                                                    </div>
+                                                                    
+                                                                    <input type="hidden" name="detail[{{ $index }}][id]" value="{{ $d->id_detail }}">
+                                                                    <input type="hidden" name="detail[{{ $index }}][buku_id]" value="{{ $d->buku_id }}">
+                                                                    <input type="hidden" name="detail[{{ $index }}][jumlah]" value="{{ $d->jumlah }}">
+                                                                    
+                                                                    <div class="row g-2">
+                                                                        <div class="col-md-6">
+                                                                            <label class="form-label small fw-bold">Kondisi</label>
+                                                                            <select name="detail[{{ $index }}][kondisi]" class="form-select form-select-sm rounded-3"
+                                                                                onchange="toggleDendaBuku({{ $p->id_peminjaman }}, {{ $index }})">
+                                                                                <option value="baik">Baik</option>
+                                                                                <option value="rusak">Rusak</option>
+                                                                                <option value="hilang">Hilang</option>
+                                                                            </select>
+                                                                        </div>
+                                                                        <div class="col-md-6 d-none" id="denda-buku-{{ $p->id_peminjaman }}-{{ $index }}">
+                                                                            <label class="form-label small fw-bold">Denda (Rp)</label>
+                                                                            <input type="number" name="detail[{{ $index }}][denda_kondisi]" 
+                                                                                class="form-control form-control-sm rounded-3"
+                                                                                placeholder="Nominal denda" min="0" value="0">
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            @endforeach
+
+                                                            <div class="alert alert-info mb-0">
+                                                                <i class="fas fa-info-circle me-2"></i>
+                                                                <small>Buku dengan kondisi <strong>Hilang</strong> tidak akan dikembalikan ke stok.</small>
+                                                            </div>
+                                                        </div>
+                                                        <div class="modal-footer border-0 p-4 pt-0">
+                                                            <button type="button" class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">Batal</button>
+                                                            <button type="submit" class="btn btn-primary rounded-pill px-4 fw-bold">
+                                                                <i class="fas fa-check me-2"></i>Konfirmasi
+                                                            </button>
+                                                        </div>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        </div>
                                     </td>
                                 </tr>
                             @empty
@@ -115,24 +184,16 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <script>
-        function konfirmasiKembali(id, nama, denda) {
-            let textDenda = denda != "0" ? "Total denda yang harus dibayar: Rp " + denda :
-                "Buku dikembalikan tepat waktu (Tanpa Denda).";
+        function toggleDendaBuku(peminjamanId, index) {
+            const selectElement = document.querySelector(`select[name="detail[${index}][kondisi]"]`);
+            const kondisi = selectElement.value;
+            const wrapper = document.getElementById(`denda-buku-${peminjamanId}-${index}`);
 
-            Swal.fire({
-                title: 'Konfirmasi Pengembalian',
-                html: `Peminjam: <b>${nama}</b><br><small class="text-muted">${textDenda}</small>`,
-                icon: 'info',
-                showCancelButton: true,
-                confirmButtonColor: '#3b82f6',
-                cancelButtonColor: '#d33',
-                confirmButtonText: 'Ya, Proses Sekarang!',
-                cancelButtonText: 'Batal'
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    document.getElementById('form-kembali-' + id).submit();
-                }
-            })
+            if (kondisi === 'baik') {
+                wrapper.classList.add('d-none');
+            } else {
+                wrapper.classList.remove('d-none');
+            }
         }
 
         @if (session('success'))
@@ -140,6 +201,16 @@
                 icon: 'success',
                 title: 'Berhasil!',
                 text: "{{ session('success') }}",
+                timer: 3000,
+                showConfirmButton: false
+            });
+        @endif
+
+        @if (session('error'))
+            Swal.fire({
+                icon: 'error',
+                title: 'Gagal!',
+                text: "{{ session('error') }}",
                 timer: 3000,
                 showConfirmButton: false
             });
